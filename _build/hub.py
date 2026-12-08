@@ -1,7 +1,12 @@
 # Training Center home: one card per lesson folder. Reads each lesson's index.html for title, lede and chips.
 import os, re, html, shutil
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ORDER = [("hr", "HR"), ("evaluation", "HR"), ("payroll", "HR"), ("educore-team", "Staff App"), ("classes", "School Setup")]
+GROUPS = [
+ ("Full module lessons", [("hr", "HR"), ("evaluation", "Evaluation"), ("payroll", "Payroll"), ("educore-team", "Staff App"), ("classes", "School Setup")]),
+ ("HR, one feature at a time", [(s, "HR") for s in ["hr-dashboard","employees","employee-legal","employee-financial","employee-documents-notes","employee-salary","employee-scr-health","employee-ppd-education","employee-family-schedule","hr-reports","employee-attendance","employees-on-holidays","hod-leaves-approval"]]),
+ ("Evaluation and Payroll features", [("evaluation-feature","Evaluation"),("payroll-feature","Payroll"),("payroll-settings","Payroll"),("payroll-attendance-report","Payroll")]),
+ ("Educore Team app", [("team-request-leave","Staff App")]),
+]
 tpl = open(os.path.join(ROOT, "classes/index.html")).read().split("\n")
 head = "\n".join(tpl[:150])
 head = re.sub(r"<title>.*?</title>", "<title>Educore Training Center</title>", head)
@@ -17,24 +22,37 @@ head = head.replace("</style>", """
 .card h3{font-size:18px;font-weight:600}
 .card p{margin:0;font-size:14px;color:var(--text)}
 .card .meta{margin-top:auto;padding-top:8px;font-size:13px;color:var(--muted)}
-main.hub .wrap{display:block;padding-block:32px 64px}
+main.hub .wrap{display:flex;flex-direction:column;gap:44px;padding-block:32px 64px}
+.group{display:flex;flex-direction:column;gap:16px}
+.group h2{font-size:22px;font-weight:600}
 </style>""")
 topbar = "\n".join(tpl[150:164])
 script = "\n".join(tpl)[("\n".join(tpl)).index("<script>\n/* theme switch"):]
 script = script[:script.index("/* chapters */")] + "</script>\n</body>\n</html>\n"
 
-cards = []
-for slug, tag in ORDER:
+sections = []; ncards = 0
+for gname, items in GROUPS:
+  cards = []
+  for slug, tag in items:
     p = os.path.join(ROOT, slug, "index.html")
     if not os.path.exists(p): continue
     s = open(p).read()
     h1 = re.sub(r"<[^>]+>", "", re.search(r"<h1>(.*?)</h1>", s).group(1))
     lede = re.search(r'<div class="hero">.*?<p>(.*?)</p>', s, re.S).group(1)
-    chips = re.findall(r"<span>(Video · [\d:]+|\d+ steps)</span>", s)
+    chips = re.findall(r"<span>(Video · [\d:]+|\d+ steps?)</span>", s)
     cards.append(f'''      <a class="card" href="{slug}/">
         <img src="{slug}/poster.jpg" alt="" loading="lazy">
         <div class="body"><span class="tag">{tag}</span><h3>{h1}</h3><p>{lede}</p><span class="meta">{" · ".join(chips)}</span></div>
       </a>''')
+
+  if cards:
+    ncards += len(cards)
+    sections.append(f'''    <section class="group">
+      <h2>{gname}</h2>
+      <div class="lessons">
+{chr(10).join(cards)}
+      </div>
+    </section>''')
 
 body = f'''{topbar}
 
@@ -43,15 +61,13 @@ body = f'''{topbar}
     <span class="eyebrow"><i></i>Educore Training Center</span>
     <h1>Learn Educore, <span>one module at a time</span></h1>
     <p>Short narrated videos with step-by-step guides for school admins and staff.</p>
-    <div class="chips"><span>{len(cards)} lessons</span><span>Light and dark mode</span></div>
+    <div class="chips"><span>{ncards} lessons</span><span>Light and dark mode</span></div>
   </div>
 </div>
 
 <main class="hub">
   <div class="wrap">
-    <div class="lessons">
-{chr(10).join(cards)}
-    </div>
+{chr(10).join(sections)}
   </div>
 </main>
 
@@ -60,4 +76,4 @@ body = f'''{topbar}
 '''
 open(os.path.join(ROOT, "index.html"), "w").write(head + "\n" + body + script)
 for f in ["logo.png", "logo-white.png", "favicon.ico"]: shutil.copy(os.path.join(ROOT, "classes", f), ROOT)
-print(len(cards), "cards")
+print(ncards, "cards")

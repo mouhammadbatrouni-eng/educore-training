@@ -47,7 +47,7 @@ hero = f'''<div class="hero">
     <span class="eyebrow"><i></i>{esc(eyebrow)}</span>
     <h1>{esc(h1a)} <span>{esc(h1b)}</span></h1>
     <p>{esc(lede)}</p>
-    <div class="chips"><span>Video · {fmt(total)}</span><span>{len(steps)} steps</span><span>{esc(audience)}</span></div>
+    <div class="chips"><span>Video · {fmt(total)}</span><span>{len(steps)} step{"s" if len(steps)!=1 else ""}</span><span>{esc(audience)}</span></div>
   </div>
 </div>
 '''

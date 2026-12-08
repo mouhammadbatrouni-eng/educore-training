@@ -155,7 +155,9 @@ footer b{color:var(--ink);font-weight:600}
 .card h3{font-size:18px;font-weight:600}
 .card p{margin:0;font-size:14px;color:var(--text)}
 .card .meta{margin-top:auto;padding-top:8px;font-size:13px;color:var(--muted)}
-main.hub .wrap{display:block;padding-block:32px 64px}
+main.hub .wrap{display:flex;flex-direction:column;gap:44px;padding-block:32px 64px}
+.group{display:flex;flex-direction:column;gap:16px}
+.group h2{font-size:22px;font-weight:600}
 </style>
 </head>
 <body>
@@ -180,24 +182,26 @@ main.hub .wrap{display:block;padding-block:32px 64px}
     <span class="eyebrow"><i></i>Educore Training Center</span>
     <h1>Learn Educore, <span>one module at a time</span></h1>
     <p>Short narrated videos with step-by-step guides for school admins and staff.</p>
-    <div class="chips"><span>5 lessons</span><span>Light and dark mode</span></div>
+    <div class="chips"><span>23 lessons</span><span>Light and dark mode</span></div>
   </div>
 </div>
 
 <main class="hub">
   <div class="wrap">
-    <div class="lessons">
+    <section class="group">
+      <h2>Full module lessons</h2>
+      <div class="lessons">
       <a class="card" href="hr/">
         <img src="hr/poster.jpg" alt="" loading="lazy">
         <div class="body"><span class="tag">HR</span><h3>How to Use the HR Module</h3><p>See who can access HR, use the HR dashboard, complete an employee profile, schedule staff for holidays, approve leaves, and use the HR reports.</p><span class="meta">Video · 11:40 · 14 steps</span></div>
       </a>
       <a class="card" href="evaluation/">
         <img src="evaluation/poster.jpg" alt="" loading="lazy">
-        <div class="body"><span class="tag">HR</span><h3>How to Use the Evaluation Module</h3><p>Set up evaluation criteria, assess an employee, and track performance over time.</p><span class="meta">Video · 1:42 · 3 steps</span></div>
+        <div class="body"><span class="tag">Evaluation</span><h3>How to Use the Evaluation Module</h3><p>Set up evaluation criteria, assess an employee, and track performance over time.</p><span class="meta">Video · 1:42 · 3 steps</span></div>
       </a>
       <a class="card" href="payroll/">
         <img src="payroll/poster.jpg" alt="" loading="lazy">
-        <div class="body"><span class="tag">HR</span><h3>How to Use the Payroll Module</h3><p>Run the monthly payroll, print payslips, and set up payroll groups, leaves, and deductions.</p><span class="meta">Video · 1:43 · 3 steps</span></div>
+        <div class="body"><span class="tag">Payroll</span><h3>How to Use the Payroll Module</h3><p>Run the monthly payroll, print payslips, and set up payroll groups, leaves, and deductions.</p><span class="meta">Video · 1:43 · 3 steps</span></div>
       </a>
       <a class="card" href="educore-team/">
         <img src="educore-team/poster.jpg" alt="" loading="lazy">
@@ -207,7 +211,95 @@ main.hub .wrap{display:block;padding-block:32px 64px}
         <img src="classes/poster.jpg" alt="" loading="lazy">
         <div class="body"><span class="tag">School Setup</span><h3>How to Manage Classes</h3><p>Edit a class, add album photos, assign educators, move a class to another grade, and choose what goes in its daily report.</p><span class="meta">Video · 3:46 · 8 steps</span></div>
       </a>
-    </div>
+      </div>
+    </section>
+    <section class="group">
+      <h2>HR, one feature at a time</h2>
+      <div class="lessons">
+      <a class="card" href="hr-dashboard/">
+        <img src="hr-dashboard/poster.jpg" alt="" loading="lazy">
+        <div class="body"><span class="tag">HR</span><h3>How to Use the HR Dashboard</h3><p>See who can access HR, and what the HR dashboard shows.</p><span class="meta">Video · 1:05 · 2 steps</span></div>
+      </a>
+      <a class="card" href="employees/">
+        <img src="employees/poster.jpg" alt="" loading="lazy">
+        <div class="body"><span class="tag">HR</span><h3>How to Manage Employees</h3><p>Open the staff list, find an employee, and fill in their details.</p><span class="meta">Video · 1:10 · 2 steps</span></div>
+      </a>
+      <a class="card" href="employee-legal/">
+        <img src="employee-legal/poster.jpg" alt="" loading="lazy">
+        <div class="body"><span class="tag">HR</span><h3>Employee Legal Details</h3><p>Record an employee&#x27;s ID, visa, contract, and card details. Fields you don&#x27;t need can simply be left empty.</p><span class="meta">Video · 1:27 · 1 step</span></div>
+      </a>
+      <a class="card" href="employee-financial/">
+        <img src="employee-financial/poster.jpg" alt="" loading="lazy">
+        <div class="body"><span class="tag">HR</span><h3>Employee Financial Details</h3><p>Set up how an employee is paid, and their vacation and sick leave days.</p><span class="meta">Video · 1:12 · 1 step</span></div>
+      </a>
+      <a class="card" href="employee-documents-notes/">
+        <img src="employee-documents-notes/poster.jpg" alt="" loading="lazy">
+        <div class="body"><span class="tag">HR</span><h3>Employee Documents and Notes</h3><p>Upload employee documents and add internal notes.</p><span class="meta">Video · 0:46 · 1 step</span></div>
+      </a>
+      <a class="card" href="employee-salary/">
+        <img src="employee-salary/poster.jpg" alt="" loading="lazy">
+        <div class="body"><span class="tag">HR</span><h3>Employee Salary</h3><p>Read an employee&#x27;s salary history, give a salary increase, and upload the new contract.</p><span class="meta">Video · 1:53 · 1 step</span></div>
+      </a>
+      <a class="card" href="employee-scr-health/">
+        <img src="employee-scr-health/poster.jpg" alt="" loading="lazy">
+        <div class="body"><span class="tag">HR</span><h3>Employee SCR and Health</h3><p>Record safeguarding checks and health details for an employee.</p><span class="meta">Video · 1:08 · 1 step</span></div>
+      </a>
+      <a class="card" href="employee-ppd-education/">
+        <img src="employee-ppd-education/poster.jpg" alt="" loading="lazy">
+        <div class="body"><span class="tag">HR</span><h3>Employee PPD and Education</h3><p>Add professional development, social links, licenses, experience, and degrees.</p><span class="meta">Video · 1:26 · 1 step</span></div>
+      </a>
+      <a class="card" href="employee-family-schedule/">
+        <img src="employee-family-schedule/poster.jpg" alt="" loading="lazy">
+        <div class="body"><span class="tag">HR</span><h3>Employee Family and Schedule</h3><p>Add family benefits, children in school, and the employee&#x27;s working schedule.</p><span class="meta">Video · 1:09 · 2 steps</span></div>
+      </a>
+      <a class="card" href="hr-reports/">
+        <img src="hr-reports/poster.jpg" alt="" loading="lazy">
+        <div class="body"><span class="tag">HR</span><h3>How to Use HR Reports</h3><p>Explore the HR reports and export them to Excel.</p><span class="meta">Video · 1:36 · 2 steps</span></div>
+      </a>
+      <a class="card" href="employee-attendance/">
+        <img src="employee-attendance/poster.jpg" alt="" loading="lazy">
+        <div class="body"><span class="tag">HR</span><h3>How to Track Employee Attendance</h3><p>See how employee attendance gets into Educore, and how to read the attendance report.</p><span class="meta">Video · 1:07 · 1 step</span></div>
+      </a>
+      <a class="card" href="employees-on-holidays/">
+        <img src="employees-on-holidays/poster.jpg" alt="" loading="lazy">
+        <div class="body"><span class="tag">HR</span><h3>How to Schedule Employees on Holidays</h3><p>Schedule the staff who need to work on a school holiday.</p><span class="meta">Video · 0:35 · 1 step</span></div>
+      </a>
+      <a class="card" href="hod-leaves-approval/">
+        <img src="hod-leaves-approval/poster.jpg" alt="" loading="lazy">
+        <div class="body"><span class="tag">HR</span><h3>How to Use HOD Leaves Approval</h3><p>See how staff leave requests are approved.</p><span class="meta">Video · 0:33 · 1 step</span></div>
+      </a>
+      </div>
+    </section>
+    <section class="group">
+      <h2>Evaluation and Payroll features</h2>
+      <div class="lessons">
+      <a class="card" href="evaluation-feature/">
+        <img src="evaluation-feature/poster.jpg" alt="" loading="lazy">
+        <div class="body"><span class="tag">Evaluation</span><h3>How to Run Evaluations</h3><p>Set up evaluation criteria, assess an employee, and track performance over time.</p><span class="meta">Video · 1:41 · 3 steps</span></div>
+      </a>
+      <a class="card" href="payroll-feature/">
+        <img src="payroll-feature/poster.jpg" alt="" loading="lazy">
+        <div class="body"><span class="tag">Payroll</span><h3>How to Run Payroll</h3><p>Run the monthly payroll and print payslips.</p><span class="meta">Video · 0:42 · 1 step</span></div>
+      </a>
+      <a class="card" href="payroll-settings/">
+        <img src="payroll-settings/poster.jpg" alt="" loading="lazy">
+        <div class="body"><span class="tag">Payroll</span><h3>How to Use Payroll Settings</h3><p>Find payroll groups, deductions, leave types, tuition, and end of service.</p><span class="meta">Video · 0:59 · 1 step</span></div>
+      </a>
+      <a class="card" href="payroll-attendance-report/">
+        <img src="payroll-attendance-report/poster.jpg" alt="" loading="lazy">
+        <div class="body"><span class="tag">Payroll</span><h3>How to Read the Attendance Report</h3><p>Read the monthly attendance report that feeds payroll.</p><span class="meta">Video · 0:46 · 1 step</span></div>
+      </a>
+      </div>
+    </section>
+    <section class="group">
+      <h2>Educore Team app</h2>
+      <div class="lessons">
+      <a class="card" href="team-request-leave/">
+        <img src="team-request-leave/poster.jpg" alt="" loading="lazy">
+        <div class="body"><span class="tag">Staff App</span><h3>How to Request a Leave in Educore Team</h3><p>Educore Team is the staff app. Employees sign in with the same username and password they use for Educore.</p><span class="meta">Video · 1:05 · 3 steps</span></div>
+      </a>
+      </div>
+    </section>
   </div>
 </main>
 
