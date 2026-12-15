@@ -24,6 +24,12 @@ for i, (lab, txt, *_ ) in enumerate(S):
         steps.append({"n": int(m[1]), "title": m[2], "t": starts[i], "lines": []})
         txt = re.sub(r"^Step \d+: [^.]+\.\s*", "", txt)
     steps[-1]["lines"].append(txt)
+if not steps:   # overview episodes: each new label is a chapter
+    for i, (lab, txt, *_ ) in enumerate(S):
+        if lab == S[0][0]: continue
+        if not steps or steps[-1]["title"] != lab:
+            steps.append({"n": len(steps) + 1, "title": lab, "t": starts[i], "lines": []})
+        steps[-1]["lines"].append(txt)
 lede = S[1][1].replace("In this tutorial, you'll ", "").rstrip(".")
 lede = lede[0].upper() + lede[1:] + "."
 

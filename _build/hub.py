@@ -2,9 +2,10 @@
 import os, re, html, shutil
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GROUPS = [
- ("Full module lessons", [("hr", "HR"), ("evaluation", "Evaluation"), ("payroll", "Payroll"), ("educore-team", "Staff App"), ("classes", "School Setup")]),
+ ("Full module lessons", [("hr", "HR"), ("evaluation", "Evaluation"), ("payroll", "Payroll"), ("educore-team", "Staff App"), ("communication", "Communication"), ("objective-journal", "Objective & Journal"), ("classes", "School Setup")]),
  ("HR, one feature at a time", [(s, "HR") for s in ["hr-dashboard","employees","hr-reports","employee-attendance","employees-on-holidays","hod-leaves-approval"]]),
  ("Evaluation and Payroll features", [("evaluation-feature","Evaluation"),("payroll-feature","Payroll"),("payroll-settings","Payroll"),("payroll-attendance-report","Payroll")]),
+ ("Communication, one channel at a time", [(s, "Communication") for s in ["communication-channels","send-notification","post-photos","post-video","post-note","post-newsletter","post-daily-activity","share-resource","add-observation"]]),
  ("Educore Team app", [("team-request-leave","Staff App")]),
 ]
 tpl = open(os.path.join(ROOT, "classes/index.html")).read().split("\n")
@@ -39,7 +40,7 @@ for gname, items in GROUPS:
     s = open(p).read()
     h1 = re.sub(r"<[^>]+>", "", re.search(r"<h1>(.*?)</h1>", s).group(1))
     lede = re.search(r'<div class="hero">.*?<p>(.*?)</p>', s, re.S).group(1)
-    chips = re.findall(r"<span>(Video · [\d:]+|\d+ steps?)</span>", s)
+    chips = re.findall(r"<span>(Video · [\d:]+|\d+ steps?|\d+ channels)</span>", s)
     cards.append(f'''      <a class="card" href="{slug}/">
         <img src="{slug}/poster.jpg" alt="" loading="lazy">
         <div class="body"><span class="tag">{tag}</span><h3>{h1}</h3><p>{lede}</p><span class="meta">{" · ".join(chips)}</span></div>
