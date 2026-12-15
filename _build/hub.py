@@ -3,7 +3,7 @@ import os, re, html, shutil
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GROUPS = [
  ("Full module lessons", [("hr", "HR"), ("evaluation", "Evaluation"), ("payroll", "Payroll"), ("educore-team", "Staff App"), ("classes", "School Setup")]),
- ("HR, one feature at a time", [(s, "HR") for s in ["hr-dashboard","employees","employee-legal","employee-financial","employee-documents-notes","employee-salary","employee-scr-health","employee-ppd-education","employee-family-schedule","hr-reports","employee-attendance","employees-on-holidays","hod-leaves-approval"]]),
+ ("HR, one feature at a time", [(s, "HR") for s in ["hr-dashboard","employees","hr-reports","employee-attendance","employees-on-holidays","hod-leaves-approval"]]),
  ("Evaluation and Payroll features", [("evaluation-feature","Evaluation"),("payroll-feature","Payroll"),("payroll-settings","Payroll"),("payroll-attendance-report","Payroll")]),
  ("Educore Team app", [("team-request-leave","Staff App")]),
 ]
