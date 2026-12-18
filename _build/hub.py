@@ -7,7 +7,7 @@ GROUPS = [
  ("Evaluation and Payroll features", [("evaluation-feature","Evaluation"),("payroll-feature","Payroll"),("payroll-settings","Payroll"),("payroll-attendance-report","Payroll")]),
  ("Communication, one channel at a time", [(s, "Communication") for s in ["communication-channels","send-notification","post-photos","post-video","post-note","post-newsletter","post-daily-activity","share-resource","add-observation"]]),
  ("School admin how-tos", [("dp-subjects-electives","School Setup"),("roles-principals","School Setup"),("newsletter-size-rules","Communication"),("parent-details-ids-leads","Student Affairs"),("school-info-fee-groups","School Setup"),("subjects-each-grade","School Setup"),("students-dashboard-actions","Student Affairs")]),
- ("Admissions and Finance", [("admissions-crm","Admissions"),("add-student-parent","Student Affairs"),("registration-proforma","Operations"),("invoices-zatca","Operations"),("services-bundles","School Setup"),("receipts-statements","Operations"),("admin-reports","Reports")]),
+ ("Admissions and Finance", [("admissions-crm","Admissions"),("crm-workflow","CRM"),("add-student-parent","Student Affairs"),("registration-proforma","Operations"),("invoices-zatca","Operations"),("services-bundles","School Setup"),("receipts-statements","Operations"),("admin-reports","Reports")]),
  ("Educore Team app", [("team-request-leave","Staff App")]),
 ]
 tpl = open(os.path.join(ROOT, "classes/index.html")).read().split("\n")
