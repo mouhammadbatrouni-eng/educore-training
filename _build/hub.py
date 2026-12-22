@@ -2,9 +2,10 @@
 import os, re, html, shutil
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GROUPS = [
- ("Full module lessons", [("hr", "HR"), ("evaluation", "Evaluation"), ("payroll", "Payroll"), ("educore-team", "Staff App"), ("communication", "Communication"), ("objective-journal", "Objective & Journal"), ("observations-review", "Objective & Journal"), ("exams-online-classes", "Exams & Online Classes"), ("classes", "School Setup")]),
+ ("Full module lessons", [("hr", "HR"), ("evaluation", "Evaluation"), ("payroll", "Payroll"), ("educore-team", "Staff App"), ("communication", "Communication"), ("objective-journal", "Objective & Journal"), ("exams-online-classes", "Exams & Online Classes"), ("classes", "School Setup")]),
  ("HR, one feature at a time", [(s, "HR") for s in ["hr-dashboard","employees","hr-reports","employee-attendance","employees-on-holidays","hod-leaves-approval"]]),
  ("Evaluation and Payroll features", [("evaluation-feature","Evaluation"),("payroll-feature","Payroll"),("payroll-settings","Payroll"),("payroll-attendance-report","Payroll")]),
+ ("Objectives & Journals, one feature at a time", [(s, "Objective & Journal") for s in ["objectives-journals-tour","observations-review","progress-analysis","learning-goals-tracker","assessment-coverage"]]),
  ("Communication, one channel at a time", [(s, "Communication") for s in ["communication-channels","send-notification","post-photos","post-video","post-note","post-newsletter","post-daily-activity","share-resource","add-observation"]]),
  ("School admin how-tos", [("dp-subjects-electives","School Setup"),("roles-principals","School Setup"),("newsletter-size-rules","Communication"),("parent-details-ids-leads","Student Affairs"),("school-info-fee-groups","School Setup"),("subjects-each-grade","School Setup"),("students-dashboard-actions","Student Affairs")]),
  ("Admissions and Finance", [("admissions-crm","Admissions"),("crm-workflow","CRM"),("add-student-parent","Student Affairs"),("registration-proforma","Operations"),("invoices-zatca","Operations"),("services-bundles","School Setup"),("receipts-statements","Operations"),("admin-reports","Reports")]),
